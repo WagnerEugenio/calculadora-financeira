@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Financeira</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Calculadora Financeira</h1>
+        <p>Calcule seus ganhos, gastos e saldo.</p>
+
+        <section class="calculadora">
+            <label for="ganhos">Ganhos (R$)</label>
+            <input type="number" id="ganhos" placeholder="Digite seus ganhos">
+
+            <label for="gastos">Gastos (R$)</label>
+            <input type="number" id="gastos" placeholder="Digite seus gastos">
+
+            <button onclick="calcular()">Calcular saldo</button>
+
+            <h2 id="resultado">Seu saldo aparecerá aqui</h2>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
