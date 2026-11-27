@@ -56,6 +56,31 @@ function calcular() {
     atualizarGrafico();
 }
 
+// Atualiza os indicadores financeiros
+function atualizarIndicadores() {
+    const totalGanhos = historico.reduce(
+        (total, item) => total + item.ganhos, 0
+    );
+
+    const totalGastos = historico.reduce(
+        (total, item) => total + item.gastos, 0
+    );
+
+    const saldoFinal = totalGanhos - totalGastos;
+
+    document.getElementById("totalGanhos").textContent =
+        formatarMoeda(totalGanhos);
+
+    document.getElementById("totalGastos").textContent =
+        formatarMoeda(totalGastos);
+
+    const saldoElemento = document.getElementById("saldoFinal");
+
+    saldoElemento.textContent = formatarMoeda(saldoFinal);
+    saldoElemento.style.color =
+        saldoFinal >= 0 ? "#0284c7" : "#dc2626";
+}
+
 // Cria e atualiza o gráfico financeiro
 let graficoFinanceiro = null;
 
@@ -129,6 +154,7 @@ function mostrarHistorico() {
     if (historico.length === 0) {
         lista.innerHTML = "<p>Nenhum cálculo realizado ainda.</p>";
         atualizarGrafico();
+        atualizarIndicadores();
         return;
     }
 
@@ -143,6 +169,7 @@ function mostrarHistorico() {
         </div>
     `).join("");
     atualizarGrafico();
+    atualizarIndicadores();
 }
 
 // Limpa o histórico
