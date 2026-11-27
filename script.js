@@ -53,6 +53,65 @@ function calcular() {
 
     salvarHistorico();
     mostrarHistorico();
+    atualizarGrafico();
+}
+
+// Cria e atualiza o gráfico financeiro
+let graficoFinanceiro = null;
+
+function atualizarGrafico() {
+    const canvas = document.getElementById("graficoFinanceiro");
+
+    if (!canvas || typeof Chart === "undefined") {
+        return;
+    }
+
+    const ganhos = historico.reduce(
+        (total, item) => total + item.ganhos, 0
+    );
+
+    const gastos = historico.reduce(
+        (total, item) => total + item.gastos, 0
+    );
+
+    if (graficoFinanceiro) {
+        graficoFinanceiro.destroy();
+    }
+
+    graficoFinanceiro = new Chart(canvas, {
+        type: "bar",
+        data: {
+            labels: ["Ganhos", "Gastos"],
+            datasets: [{
+                label: "Valores em reais",
+                data: [ganhos, gastos],
+                backgroundColor: ["#16a34a", "#dc2626"],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(valor) {
+                            return valor.toLocaleString("pt-BR", {
+                                style: "currency",
+                                currency: "BRL"
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    });
 }
 
 // Salva no navegador
@@ -69,6 +128,7 @@ function mostrarHistorico() {
 
     if (historico.length === 0) {
         lista.innerHTML = "<p>Nenhum cálculo realizado ainda.</p>";
+        atualizarGrafico();
         return;
     }
 
@@ -82,6 +142,7 @@ function mostrarHistorico() {
             </p>
         </div>
     `).join("");
+    atualizarGrafico();
 }
 
 // Limpa o histórico
@@ -95,3 +156,4 @@ document.getElementById("limparHistorico").addEventListener("click", function() 
 
 // Carrega o histórico ao abrir a página
 mostrarHistorico();
+atualizarGrafico();
