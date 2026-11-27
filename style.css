@@ -76,3 +76,51 @@ h2 {
     font-size: 20px;
     text-align: center;
 }
+
+/* Histórico de cálculos */
+.historico {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px #0005;
+    text-align: left;
+}
+
+.historico h2 {
+    margin: 0 0 20px;
+    color: #0284c7;
+}
+
+.item-historico {
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.item-historico p {
+    margin: 5px 0;
+    color: #334155;
+}
+
+.saldo-positivo {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.saldo-negativo {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+#limparHistorico {
+    background: #dc2626;
+    margin-top: 15px;
+}
+
+#limparHistorico:hover {
+    background: #b91c1c;
+}
