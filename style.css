@@ -145,3 +145,62 @@ h2 {
     width: 100%;
     max-height: 300px;
 }
+
+/* Painel de indicadores financeiros */
+.resumo {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.resumo h2 {
+    color: #0284c7;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.indicador {
+    background: #f1f5f9;
+    padding: 18px 12px;
+    border-radius: 10px;
+    text-align: center;
+    border-bottom: 4px solid #0284c7;
+}
+
+.indicador h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #475569;
+}
+
+.indicador p {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 0;
+    color: #16a34a;
+    overflow-wrap: anywhere;
+}
+
+#totalGastos {
+    color: #dc2626;
+}
+
+#saldoFinal {
+    color: #0284c7;
+}
+
+@media (max-width: 600px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+}
